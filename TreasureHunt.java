@@ -1,9 +1,10 @@
 import java.util.Random ; 
 import java.util.Scanner ;
+
 public class TreasureHunt {
 
     static final int MAPWIDTH = 48 ; // ALl consts need to be in gobal Scope
-                                                  // returns the map
+                                                
     public static String renderMap(int playerPosition, int treasurePosition) {
         String result = "|" ; // used to build and consturt the map
         for ( int i = 0 ; i < MAPWIDTH ; i++ ) { 
@@ -25,7 +26,6 @@ public class TreasureHunt {
        System.out.println("J: Move left, L: Move right, Q: Quit") ;          
    }
 
-
     public static void main(String[] args) {
      Scanner scanner = new Scanner(System.in) ;
      String input = "" ;
@@ -38,32 +38,32 @@ public class TreasureHunt {
             treasurePosition = rand.nextInt(MAPWIDTH) ; // 
       }
       while (true) { 
-        updateScreen(treasurePosition, playerPosition, score);
+        updateScreen(treasurePosition, playerPosition, score) ;
             System.out.print("> ") ;
               input = scanner.nextLine() ;
         if(input.equals("Q")){
-           System.out.println("Goodbye.");
-            break;                       // get out the game          
+           System.out.println("Goodbye.") ;
+            break ;                       // get out the game          
         }else if (input.equals("J")){
             if (playerPosition > 0){  // you cant go back from anything less then 0 that means your out of bounds
                 playerPosition-- ;    
             }
         }else if (input.equals("L")){
-            if (playerPosition < MAPWIDTH - 1) {
-        playerPosition++;
+            if (playerPosition < MAPWIDTH - 1) {  // the line takes in 47 so you cant have 48 people
+        playerPosition++ ;
            }
         }
         else{
-        System.out.println("Invalid choice.");
+        System.out.println("Invalid choice.") ;
         }
            if (playerPosition ==treasurePosition ){
-            score++; 
-                   treasurePosition = rand.nextInt(MAPWIDTH) ;
-           while (treasurePosition == playerPosition) {
+            score++ ; 
+                   treasurePosition = rand.nextInt(MAPWIDTH) ; 
+           while (treasurePosition == playerPosition) {       //If the treasure landed on the player, pick again. Keep picking until it's somewhere else  
                    treasurePosition = rand.nextInt(MAPWIDTH) ;
     }
-}               
-        }
+  }               
       }
+        }
     }
 
